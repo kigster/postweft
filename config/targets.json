@@ -8,6 +8,38 @@
         "time": "09:00"
       },
       "timingBasis": "Editorial heuristic; not a verified optimum"
+    },
+    "bluesky": {
+      "name": "Bluesky",
+      "preferred": {
+        "day": "Tuesday",
+        "time": "08:00"
+      },
+      "timingBasis": "Editorial heuristic; not a verified optimum"
+    },
+    "mastodon": {
+      "name": "Mastodon",
+      "preferred": {
+        "day": "Tuesday",
+        "time": "09:00"
+      },
+      "timingBasis": "Editorial heuristic; not a verified optimum"
+    },
+    "hashnode": {
+      "name": "Hashnode",
+      "preferred": {
+        "day": "Wednesday",
+        "time": "08:00"
+      },
+      "timingBasis": "Editorial heuristic; not a verified optimum"
+    },
+    "linkedin": {
+      "name": "LinkedIn",
+      "preferred": {
+        "day": "Tuesday",
+        "time": "08:30"
+      },
+      "timingBasis": "Editorial heuristic; not a verified optimum"
     }
   }
 }
