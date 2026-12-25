@@ -9,3 +9,7 @@ This MVP supports DEV and generic manual drafts only. Crosspost integration, com
 ## Development secrets
 
 Use Sopsy to encrypt the development dotenv file as `.env.encrypted`. Copy `.env.example` to a private local `.env`, fill in credentials, and use your Sopsy recipient configuration to encrypt it. Remove the plaintext file after encryption. Commit only ciphertext and public recipient configuration. With direnv installed, run `direnv allow` to load secrets using `sopsy dotenv decrypt`; `.envrc` checks decryption success before evaluating exports. Alternatively use `sopsy dotenv run -- 'bun run src/cli.ts status'` to scope secrets to a command. Never commit private keys or plaintext credentials. No encrypted file is supplied until a developer configures recipients and credentials.
+
+## Publishing preferences
+
+`config/targets.json` lists only implemented automatic publishing adapters. Each target has a preferred weekday and local 24-hour time in `America/Los_Angeles` (including daylight saving transitions). These are editorial preferences, not enforced schedules or measured optimal times. Add targets only when their publishing adapters exist. Manual submissions are excluded. Scheduling and holiday overrides are not implemented yet.
