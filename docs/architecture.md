@@ -5,3 +5,7 @@ Run `bun install`, then `bun run src/cli.ts plan article.md https://example.com/
 The agent has no tools and receives no publishing credentials in its request. The CLI fixes destination and canonical URL independently of model output. The SQLite registry binds approval to a content hash and reserves the destination before sending. A timeout leaves the row in sending state; inspect the remote platform before any manual reconciliation. There is no automatic retry or reconciliation command yet. The local database is trusted; anyone with write access to it can bypass local approval. Do not expose the CLI as a service.
 
 This MVP supports DEV and generic manual drafts only. Crosspost integration, community-specific rules, scheduling, discovery, updates, remote reconciliation and additional adapters remain future work. No live API calls have been tested.
+
+## Development secrets
+
+Use Sopsy to encrypt the development dotenv file as `.env.encrypted`. Copy `.env.example` to a private local `.env`, fill in credentials, and use your Sopsy recipient configuration to encrypt it. Remove the plaintext file after encryption. Commit only ciphertext and public recipient configuration. With direnv installed, run `direnv allow` to load secrets using `sopsy dotenv decrypt`; `.envrc` checks decryption success before evaluating exports. Alternatively use `sopsy dotenv run -- 'bun run src/cli.ts status'` to scope secrets to a command. Never commit private keys or plaintext credentials. No encrypted file is supplied until a developer configures recipients and credentials.
