@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { Database } from "bun:sqlite";
-export type Draft = { platform: "devto" | "manual"; title: string; body: string; canonical: string };
+export type Draft = { platform: "devto" | "manual" | "bluesky" | "mastodon" | "hashnode" | "linkedin"; title: string; body: string; canonical: string };
 export function validate(d: unknown): Draft {
   if (!d || typeof d !== "object") throw Error("Invalid draft");
   const x = d as Draft;
-  if (!["devto","manual"].includes(x.platform) || typeof x.title !== "string" || !x.title.trim() || typeof x.body !== "string" || !x.body.trim() || typeof x.canonical !== "string" || new URL(x.canonical).protocol !== "https:") throw Error("Invalid draft fields");
+  if (!["devto","manual","bluesky","mastodon","hashnode","linkedin"].includes(x.platform) || typeof x.title !== "string" || !x.title.trim() || typeof x.body !== "string" || !x.body.trim() || typeof x.canonical !== "string" || new URL(x.canonical).protocol !== "https:") throw Error("Invalid draft fields");
   return {platform:x.platform,title:x.title,body:x.body,canonical:x.canonical};
 }
 export const digest = (d: Draft) => createHash("sha256").update(JSON.stringify(validate(d))).digest("hex");
