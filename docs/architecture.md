@@ -13,3 +13,7 @@ Use Sopsy to encrypt the development dotenv file as `.env.encrypted`. Copy `.env
 ## Publishing preferences
 
 `config/targets.json` lists only implemented automatic publishing adapters. Each target has a preferred weekday and local 24-hour time in `America/Los_Angeles` (including daylight saving transitions). These are editorial preferences, not enforced schedules or measured optimal times. Add targets only when their publishing adapters exist. Manual submissions are excluded. Scheduling and holiday overrides are not implemented yet.
+
+## Social adapters (experimental)
+
+Bluesky uses a hosted bsky.social account and an app password. Mastodon requires an HTTPS instance origin and a token with write:statuses. Hashnode requires a personal access token and publication ID. LinkedIn requires an OAuth access token with w_member_social (or authorized organization posting permissions) and the author URN; token acquisition and refresh are external. Its legacy UGC endpoint requires live compatibility verification. All values belong in the Sopsy-managed dotenv environment. Social adapters append the canonical URL to the approved body. DEV and Hashnode publish full articles. No live requests or automated scheduling have been tested. Do not republish articles already manually syndicated; existing-publication import is not yet implemented.
