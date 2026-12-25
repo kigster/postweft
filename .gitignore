@@ -1,0 +1,7 @@
+node_modules/
+.postweft/
+.env
+
+.env.*
+!.env.example
+!.env.encrypted

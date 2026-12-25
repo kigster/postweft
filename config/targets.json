@@ -1,0 +1,13 @@
+{
+  "timezone": "America/Los_Angeles",
+  "targets": {
+    "devto": {
+      "name": "DEV Community",
+      "preferred": {
+        "day": "Monday",
+        "time": "09:00"
+      },
+      "timingBasis": "Editorial heuristic; not a verified optimum"
+    }
+  }
+}
